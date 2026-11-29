@@ -2,6 +2,8 @@
 
 Firefly 支持在页面上显示 Live2D 或 Spine 看板娘模型，两者可以二选一使用。
 
+> 本仓库不再内置看板娘模型与 Spine 运行时（原演示资源因许可原因已移除）。启用时请自备资源放在 `public/pio/`：Live2D 模型无额外许可限制，Spine 运行时需自行向 Esoteric Software 取得授权。
+
 ## 配置文件
 
 `src/config/pioConfig.ts`
