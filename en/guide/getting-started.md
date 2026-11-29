@@ -6,8 +6,8 @@
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) 22.0 or higher
-- [pnpm](https://pnpm.io/) package manager (recommended)
+- [Node.js](https://nodejs.org/) 22.23.4 or higher (see `engines`)
+- [pnpm](https://pnpm.io/) 12.23.0 (pinned via `packageManager`)
 - [Git](https://git-scm.com/)
 
 ## Installation

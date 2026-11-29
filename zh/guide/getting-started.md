@@ -6,8 +6,8 @@
 
 ## 环境要求
 
-- [Node.js](https://nodejs.org/) 22.0 或更高版本
-- [pnpm](https://pnpm.io/) 包管理器（推荐）
+- [Node.js](https://nodejs.org/) 22.23.4 或更高版本（见 `engines`）
+- [pnpm](https://pnpm.io/) 12.23.0（`packageManager` 锁定）
 - [Git](https://git-scm.com/)
 
 ## 安装

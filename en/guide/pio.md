@@ -2,6 +2,8 @@
 
 Firefly supports displaying Live2D or Spine mascot models on the page. Choose one of the two.
 
+> This repository no longer bundles mascot models or the Spine runtime (the demo assets were removed for licensing reasons). Supply your own assets under `public/pio/`: Live2D models carry no extra license, while the Spine runtime requires a license from Esoteric Software.
+
 ## Config File
 
 `src/config/pioConfig.ts`
