@@ -13,7 +13,7 @@
 | `title` | `string` | `""` | 页面标题，留空则使用 i18n 中的翻译 |
 | `description` | `string` | `""` | 页面描述，留空则使用 i18n 中的翻译 |
 | `showCustomContent` | `boolean` | `true` | 是否显示底部自定义内容（friends.mdx） |
-| `showComment` | `boolean` | `true` | 是否显示友链页评论区（需先启用评论系统） |
+| `showComment` | `boolean` | `false` | 是否显示友链页评论区（需先启用评论系统） |
 | `randomizeSort` | `boolean` | `false` | 是否开启随机排序配置，如果开启，就会忽略权重规则，构建时进行一次随机排序 |
 
 ## 友链项属性
@@ -100,3 +100,5 @@ export const notes = [
 - 设置 `enabled: false` 可以暂时隐藏某个友链而不需要删除
 - 友链按 `weight` 降序排列，权重越大越靠前
 :::
+
+友链清单默认为空，自定义内容和评论默认关闭。填写内容后可显式开启。

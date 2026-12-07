@@ -20,7 +20,7 @@ The announcement component displays in the sidebar for showing important notices
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `link.enable` | `boolean` | `true` | Enable link |
+| `link.enable` | `boolean` | `false` | Enable link |
 | `link.text` | `string` | - | Link text |
 | `link.url` | `string` | - | Link URL |
 | `link.external` | `boolean` | `false` | External link |

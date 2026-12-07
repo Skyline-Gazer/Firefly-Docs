@@ -13,7 +13,7 @@ The friends configuration manages the friend links page display.
 | `title` | `string` | `""` | Page title, uses i18n translation if empty |
 | `description` | `string` | `""` | Page description, uses i18n translation if empty |
 | `showCustomContent` | `boolean` | `true` | Whether to show custom content at the bottom (friends.mdx) |
-| `showComment` | `boolean` | `true` | Whether to show the comment section on the friends page (requires comment system enabled) |
+| `showComment` | `boolean` | `false` | Whether to show the comment section on the friends page (requires comment system enabled) |
 | `randomizeSort` | `boolean` | `false` | Whether to enable random sort. If true, ignores weight and randomizes order once during build |
 
 ## Friend Link Properties
@@ -91,3 +91,5 @@ When `commentConfig.type !== "none"` and `friendsPageConfig.showComment` is `tru
 - Set `enabled: false` to temporarily hide a friend link without deleting it
 - Links are sorted by `weight` in descending order
 :::
+
+The default friends list is empty. Custom content and comments are disabled until configured.
