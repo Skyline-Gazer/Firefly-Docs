@@ -315,3 +315,5 @@ The crisp-to-blurred wallpaper transition on scroll is expensive on mobile GPUs 
 ::: tip
 The overlay parameter adjustment toggle has been moved to `displaySettingsConfig.overlaySwitchable`, supporting master toggle or per-item toggles. See [Display Settings Panel](./site.md#display-settings-panel).
 :::
+
+Suntory ships solid-color placeholder wallpapers at the default paths. Replace them with your own licensed images for a customized site.

@@ -71,3 +71,5 @@ export const profileConfig: ProfileConfig = {
 pnpm add @iconify-json/<icon-set-name>
 ```
 :::
+
+Suntory 默认头像为纯色占位图。可将 `avatar` 设置为有权使用的图片来定制资料。
