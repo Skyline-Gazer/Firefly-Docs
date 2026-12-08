@@ -1,74 +1,48 @@
-# Encryption Post 
+# Post Visibility (formerly Encryption Post)
 
-Firefly supports password protection for posts. Encrypted posts are encrypted at build time using the AES-256-GCM algorithm — the post body never appears in plaintext in the build output. Title, description, tags and cover image are public metadata and remain visible. Visitors must enter the correct password, and the browser decrypts the content locally via the Web Crypto API.
+As of Suntory 6.17.0 (L5 trim, F-34 removal), **post password encryption has been removed**. The AES-256-GCM build-time encryption pipeline (`crypto-utils.ts`, `EncryptedContent.astro`, `EncryptedPost.astro`) and its client-side Web Crypto decryption have been deleted from the product.
 
-## Basic Usage
+This page explains what replaced it and how to migrate posts that previously used `password` / `passwordHint`.
 
-Add the `password` field to the Front-matter to enable encryption:
+## Removal behavior (fail closed)
+
+Legacy encryption keys are never silently stripped, auto-decrypted, or auto-published:
+
+- Any post whose Front-matter still contains `password`, `passwordHint`, or `encrypted` **fails the build** with a `LEGACY_ENCRYPTION_FORBIDDEN` error naming the offending key and route.
+- The content schema also rejects unknown publication states: posts are published plainly or not at all.
+
+## Publication flags (replacements)
+
+Four optional Front-matter booleans now control visibility. All default to `false`:
+
+| Flag | Behavior |
+|------|----------|
+| `draft` | Never built, never rendered — same as before |
+| `private` | Never built or rendered anywhere (strictest flag) |
+| `noindex` | The page **renders** at its direct URL, but is excluded from the sitemap, RSS/Atom feeds, `llms.txt`, `/api/allPostMeta.json`, and search (Pagefind); a `<meta name="robots" content="noindex, noarchive">` is emitted |
+| `unlisted` | The page **renders** at its direct URL (HTTP 200), but has zero entries in post listings, `/archive/`, `/categories/`, `/tags/`, `/series/`, feeds, `allPostMeta.json`, the sitemap, `llms.txt`, and Pagefind |
 
 ```yaml
 ---
-title: Private Post
-published: 2025-01-01
-password: "your-password"
----
-
-All content here will be encrypted.
-```
-
-## Password Hint
-
-Optionally add a `passwordHint` field to give visitors a hint:
-
-```yaml
----
-title: Private Post
-published: 2025-01-01
-password: "your-password"
-passwordHint: "My birthday"
+title: Internal note
+published: 2026-01-01
+unlisted: true
 ---
 ```
 
-## Front-matter Properties
+None of these flags encrypt anything — content stored with them is readable in the repository source, exactly as the old `password` field was. Do not store truly sensitive material in the repository.
 
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `password` | `string` | No | Post password. When set, the post will be encrypted |
-| `passwordHint` | `string` | No | Password hint displayed above the input field |
+## Migrating previously encrypted posts
 
-## Encryption Scope
-
-| Content | Handling |
-|---------|----------|
-| Post body | Encrypted |
-| Sponsor / Share block | Encrypted |
-| License block | Encrypted |
-| Title, metadata | Not encrypted |
-| Cover image | Not encrypted |
-| Comments | Hidden |
-| Table of Contents | Shown after decryption |
-| RSS / Atom output | Title and date only, description blanked, no body |
-| `sitemap` | Encrypted post pages and protected album pages are excluded |
-| OG image / JSON-LD / `meta description` | Use the "This content is password protected" placeholder |
-
-## Session Cache
-
-- After entering the correct password, it is cached in the browser's `sessionStorage`
-- Refreshing the page within the same session does not require re-entering the password
-- Cache is cleared when the browser is closed
-
-## Technical Details
-
-- **Encryption**: AES-256-GCM
-- **Key Derivation**: PBKDF2 (SHA-256, 100,000 iterations)
-- **Build-time encryption**: Node.js `crypto` module
-- **Client-side decryption**: Native Web Crypto API, no third-party dependencies
-- Supports both `.md` and `.mdx` formats
+1. **Remove the legacy keys.** Delete `password`, `passwordHint`, and `encrypted` from the post's Front-matter. Keeping any of them fails the build with `LEGACY_ENCRYPTION_FORBIDDEN` — the error names the file's route so it is easy to locate.
+2. **Publish plainly or restrict visibility.** If the content may be public, republish it as a normal post. If it should stay out of listings and search, add one of the publication flags above (`private` hides it entirely; `unlisted` keeps the direct URL working).
+3. **Or quarantine the file.** Move the post to `src/content/_quarantine/` (create the directory if needed). Files there are excluded from the content build. The repository's `quarantine-bad-posts` tooling can also move legacy `password:` posts there automatically; it refuses to follow symlinks and enforces `realpath` containment inside the content root before moving any file, and never overwrites an existing quarantine copy.
+4. **Migrate protected photo albums.** The gallery feature was removed in the same trim batch; the old album `password` / `passwordHint` fields no longer exist. Move any album content you still need into regular posts (optionally with a publication flag) before upgrading.
 
 ::: tip
-The password is written in plaintext in the Front-matter and is only used at build time. The build output does not contain the original password — only the encrypted ciphertext. If the repository is public, readers can still read the password from the source and the git history — this is a polite barrier, not a security boundary; do not store truly sensitive material in encrypted posts.
+Rolling back to an older Firefly version will restore the encryption feature, but the removal is a breaking change on the Suntory line: once upgraded, posts must have the legacy keys removed before the build will succeed. There is no auto-decryption path — content was never stored encrypted in the repository, only in the build output.
 :::
 
 ::: warning
-Encryption security depends on password strength. Since the ciphertext is publicly visible in the page source, weak passwords can theoretically be brute-forced. Use a sufficiently complex password.
+The old `password` field was a politeness barrier, not a security boundary: the password sat in plaintext in the Front-matter and was readable from the repository and its git history. The replacement publication flags are the same kind of barrier — they control rendering and indexing, not access to repository content.
 :::

@@ -44,6 +44,9 @@ draft: false
 | `tags` | `string[]` | 否 | 文章标签 |
 | `category` | `string` | 否 | 文章分类 |
 | `draft` | `boolean` | 否 | 是否为草稿，草稿不会对读者可见 |
+| `private` | `boolean` | 否 | 任何地方都不构建、不渲染。详见 [文章可见性](./password) |
+| `noindex` | `boolean` | 否 | 在直接 URL 上正常渲染，但不进入 sitemap、订阅源、`allPostMeta.json` 与搜索索引。详见 [文章可见性](./password) |
+| `unlisted` | `boolean` | 否 | 在直接 URL 上正常渲染，但不出现在所有列表、订阅源与索引中。详见 [文章可见性](./password) |
 | `pinned` | `boolean` | 否 | 是否置顶在文章列表顶部 |
 | `slug` | `string` | 否 | 自定义 URL 路径 |
 | `lang` | `string` | 否 | 文章语言代码（如 `zh-CN`），仅当与站点默认语言不同时设置 |
@@ -52,8 +55,8 @@ draft: false
 | `licenseName` | `string` | 否 | 自定义许可证名称 |
 | `licenseUrl` | `string` | 否 | 自定义许可证链接 |
 | `sourceLink` | `string` | 否 | 文章来源链接 |
-| `password` | `string` | 否 | 文章密码，设置后文章将被加密保护，详见 [文章加密](./password) |
-| `passwordHint` | `string` | 否 | 密码提示，显示在密码输入框上方 |
+| `password` | 已移除 | — | Suntory 6.17.0 起移除（F-34）。保留该键会使构建报 `LEGACY_ENCRYPTION_FORBIDDEN` 失败。迁移方式见 [文章可见性](./password) |
+| `passwordHint` | 已移除 | — | 与 `password` 一同移除 |
 | `series` | `string` | 否 | 所属系列名称。设置后，文章页正文上方会显示可折叠的系列导航，详见 [文章系列](#文章系列) |
 | `seriesOrder` | `number` | 否 | 系列内的排序序号，按升序排列；未设置的排在已设置的之后 |
 

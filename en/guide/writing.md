@@ -44,6 +44,9 @@ draft: false
 | `tags` | `string[]` | No | Post tags |
 | `category` | `string` | No | Post category |
 | `draft` | `boolean` | No | Draft status, drafts are not visible |
+| `private` | `boolean` | No | Never built or rendered anywhere. See [Post Visibility](./password) |
+| `noindex` | `boolean` | No | Renders at its direct URL but is excluded from the sitemap, feeds, `allPostMeta.json` and search. See [Post Visibility](./password) |
+| `unlisted` | `boolean` | No | Renders at its direct URL but is omitted from all listings, feeds and indexes. See [Post Visibility](./password) |
 | `pinned` | `boolean` | No | Pin to top of post list |
 | `slug` | `string` | No | Custom URL path |
 | `lang` | `string` | No | Language code (e.g. `zh-CN`), only set when different from site default |
@@ -52,8 +55,8 @@ draft: false
 | `licenseName` | `string` | No | Custom license name |
 | `licenseUrl` | `string` | No | Custom license URL |
 | `sourceLink` | `string` | No | Source/reference link |
-| `password` | `string` | No | Post password. When set, the post will be encrypted. See [Post Encryption](./password) |
-| `passwordHint` | `string` | No | Password hint displayed above the input field |
+| `password` | removed | — | Removed in Suntory 6.17.0 (F-34). Keeping this key fails the build with `LEGACY_ENCRYPTION_FORBIDDEN`. See [Post Visibility](./password) for migration |
+| `passwordHint` | removed | — | Removed together with `password` |
 | `series` | `string` | No | Series name. When set, a collapsible series navigation box appears above the article body. See [Article Series](#article-series) |
 | `seriesOrder` | `number` | No | Sort order within the series (ascending); posts without it sort after posts that have it |
 
