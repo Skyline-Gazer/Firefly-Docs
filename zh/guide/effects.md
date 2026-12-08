@@ -1,72 +1,53 @@
-# 特效设置
+# 页面过渡与特效
 
-特效设置用于管理站点的动画特效，目前支持樱花特效。
+Suntory 使用**纯 CSS 跨文档路由**实现页面过渡。没有任何客户端路由 JavaScript：每次导航都是标准的多页应用（MPA）整页加载，由浏览器原生完成新旧页面之间的过渡动画。
 
-## 樱花特效
+## 工作原理
 
-樱花特效为站点添加飘落的樱花动画效果。
+过渡由 `src/styles/transition.css` 中的 CSS `@view-transition` 规则驱动：
 
-### 配置文件
+```css
+@view-transition {
+    navigation: auto;
+}
 
-`src/config/effectsConfig.ts`
-
-### 基础配置
-
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| `enable` | `boolean` | `false` | 是否启用樱花特效 |
-| `sakuraNum` | `number` | `21` | 樱花数量 |
-| `limitTimes` | `number` | `-1` | 越界限制次数，`-1` 为无限循环 |
-| `zIndex` | `number` | `100` | 层级 |
-
-::: tip
-樱花特效的用户切换开关已移至 `displaySettingsConfig.sakuraSwitchable`，详见 [显示设置面板](./site.md#显示设置面板)。
-:::
-
-### 尺寸配置
-
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| `size.min` | `number` | `0.5` | 最小尺寸倍数 |
-| `size.max` | `number` | `1.1` | 最大尺寸倍数 |
-
-### 不透明度
-
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| `opacity.min` | `number` | `0.3` | 最小不透明度 |
-| `opacity.max` | `number` | `0.9` | 最大不透明度 |
-
-### 移动速度
-
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| `speed.horizontal.min` | `number` | `-1.7` | 水平最小速度 |
-| `speed.horizontal.max` | `number` | `-1.2` | 水平最大速度 |
-| `speed.vertical.min` | `number` | `1.5` | 垂直最小速度 |
-| `speed.vertical.max` | `number` | `2.2` | 垂直最大速度 |
-| `speed.rotation` | `number` | `0.03` | 旋转速度 |
-| `speed.fadeSpeed` | `number` | `0.03` | 消失速度 |
-
-::: warning
-`fadeSpeed` 不应大于 `opacity.min`，否则樱花可能会立即消失。
-:::
-
-### 完整示例
-
-```ts
-export const sakuraConfig: SakuraConfig = {
-  enable: true,
-  sakuraNum: 21,
-  limitTimes: -1,
-  size: { min: 0.5, max: 1.1 },
-  opacity: { min: 0.3, max: 0.9 },
-  speed: {
-    horizontal: { min: -1.7, max: -1.2 },
-    vertical: { min: 1.5, max: 2.2 },
-    rotation: 0.03,
-    fadeSpeed: 0.03,
-  },
-  zIndex: 100,
-};
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 160ms;
+    animation-timing-function: ease-out;
+}
 ```
+
+- **支持跨文档 view transitions 的浏览器**会在页面之间播放 160 ms 的交叉淡入淡出。
+- **不支持的浏览器**会忽略该规则，直接整页加载——不会出错，也没有任何 polyfill。
+- **路由 JavaScript 总开销：0 字节。** 这由 `scripts/router-budget.test.mjs` 强制执行：任何路由库（如 Swup）重新出现在依赖或产物中，或过渡 CSS 块超出 1.0 KB gzip 预算，构建即失败。
+
+## 减少动态效果
+
+偏好 `prefers-reduced-motion: reduce` 的用户**完全不会有跨文档过渡**——导航瞬时完成：
+
+```css
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+}
+```
+
+## 无障碍地标
+
+路由切换同时补齐了站点的键盘/无障碍地标（RH-28）：
+
+- **跳转正文**链接是每个页面的第一个 Tab 停靠点，激活后跳到 `<main>` 内容区。
+- 站点导航包裹在 `<nav aria-label="Site">` 地标中。
+- 页脚是语义化的 `<footer>` 地标。
+
+这些断言已纳入自动化 Playwright 无障碍测试套件，覆盖桌面与移动视口、明暗两种主题。
+
+## 已移除的动画特性
+
+旧 SPA 客户端路由（Swup）及其协调的装饰性动画特性——樱花特效、Live2D/Spine 看板娘、音乐播放器——已在 L5 精简批次中移除。对应配置文件（`effectsConfig.ts`、`pioConfig.ts`、`musicConfig.ts`）已不存在；保留对它们的引用不会重新启用任何功能。完整移除清单见 [升级指南](./update.md#升级到-suntory-6170-l5-精简批次破坏性变更)。
