@@ -258,6 +258,8 @@ feed: {
 - Feed addresses: `/rss.xml` and `/atom.xml`
 - LLM-friendly site map: `/llms.txt` (generated following the [llms.txt spec](https://llmstxt.org): site title + description + key pages + recent posts)
 - The footer provides `RSS` / `Atom` quick links by default
+
+Feed identity (`urn:post:<declaredId>:<locale>`), the `/llms-full.txt` and `/posts/<slug>.md` exports, sitemap/canonical behavior and search-engine submission are covered in [SEO & Discovery](./seo-discovery).
 :::
 
 ## Page Toggles

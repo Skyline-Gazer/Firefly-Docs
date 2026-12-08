@@ -50,6 +50,7 @@ export default defineConfig({
               text: '基础配置',
               items: [
                 { text: '站点配置', link: '/zh/guide/site' },
+                { text: 'SEO 与内容发现', link: '/zh/guide/seo-discovery' },
                 { text: '设置面板', link: '/zh/guide/display-settings' },
                 { text: '个人资料', link: '/zh/guide/profile' },
                 { text: '背景壁纸', link: '/zh/guide/wallpaper' },
@@ -146,6 +147,7 @@ export default defineConfig({
               text: 'Basic Configuration',
               items: [
                 { text: 'Site Config', link: '/en/guide/site' },
+                { text: 'SEO & Discovery', link: '/en/guide/seo-discovery' },
                 { text: 'Display Settings Panel', link: '/en/guide/display-settings' },
                 { text: 'Profile', link: '/en/guide/profile' },
                 { text: 'Background Wallpaper', link: '/en/guide/wallpaper' },

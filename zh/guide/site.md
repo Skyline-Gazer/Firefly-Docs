@@ -265,6 +265,8 @@ feed: {
 - 订阅地址：`/rss.xml` 与 `/atom.xml`
 - AI 友好站点地图：`/llms.txt`（按 [llms.txt 规范](https://llmstxt.org) 自动生成：站点标题 + 描述 + 主要页面 + 最近文章）
 - 页脚默认提供 `RSS` / `Atom` 快捷链接
+
+订阅标识（`urn:post:<declaredId>:<locale>`）、`/llms-full.txt` 与 `/posts/<slug>.md` 导出、sitemap 与 canonical 行为、搜索引擎提交等见 [SEO 与内容发现](./seo-discovery)。
 :::
 
 ## 页面开关
