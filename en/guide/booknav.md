@@ -12,8 +12,8 @@ Booknav configuration manages the content of the bookmark directory page, used t
 |----------|------|---------|-------------|
 | `title` | `string` | `""` | Page title. Falls back to the i18n translation when empty |
 | `description` | `string` | `""` | Page description. Falls back to the i18n translation when empty |
-| `favicon.enabled` | `boolean` | `true` | Whether to auto-fetch the target site's favicon when a bookmark has no `icon` |
-| `favicon.api` | `string` | `"https://a.favicon.im/{domain}"` | Favicon API endpoint. `{domain}` is a placeholder |
+| `favicon.enabled` | `boolean` | `false` | Whether to auto-fetch the target site's favicon when a bookmark has no `icon` |
+| `favicon.api` | `string` | `""` | Favicon API endpoint. `{domain}` is a placeholder |
 
 ## Group Properties
 

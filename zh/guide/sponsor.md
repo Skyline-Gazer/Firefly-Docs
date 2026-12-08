@@ -13,9 +13,9 @@
 | `title` | `string` | `""` | 页面标题（留空使用 i18n 翻译） |
 | `description` | `string` | `""` | 页面描述文本（留空使用 i18n 翻译） |
 | `usage` | `string` | - | 打赏用途说明 |
-| `showSponsorsList` | `boolean` | `true` | 是否显示打赏者列表 |
-| `showComment` | `boolean` | `true` | 是否显示打赏页评论区（需先启用评论系统） |
-| `showButtonInPost` | `boolean` | `true` | 是否在文章详情页底部显示打赏按钮 |
+| `showSponsorsList` | `boolean` | `false` | 是否显示打赏者列表 |
+| `showComment` | `boolean` | `false` | 是否显示打赏页评论区（需先启用评论系统） |
+| `showButtonInPost` | `boolean` | `false` | 是否在文章详情页底部显示打赏按钮 |
 
 ## 打赏方式
 
@@ -78,3 +78,5 @@ sponsors: [
 
 打赏页评论区基于固定路径 `/sponsor/`，不需要创建 `src/content/spec/sponsor.md` 等内容文件。
 :::
+
+默认打赏方式和打赏列表为空或关闭，用途说明留空。

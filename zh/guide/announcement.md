@@ -20,7 +20,7 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `link.enable` | `boolean` | `true` | 是否启用链接 |
+| `link.enable` | `boolean` | `false` | 是否启用链接 |
 | `link.text` | `string` | `"了解更多"` | 链接文本 |
 | `link.url` | `string` | - | 链接地址 |
 | `link.external` | `boolean` | `false` | 是否为外部链接 |
