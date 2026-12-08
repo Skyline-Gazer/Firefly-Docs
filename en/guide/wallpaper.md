@@ -112,7 +112,7 @@ Settings under `common` are shared between banner wallpaper and fullscreen wallp
 |----------|------|---------|-------------|
 | `common.homeText.enable` | `boolean` | `true` | Enable banner text |
 | `common.homeText.title` | `string` | `"Lovely firefly!"` | Main title |
-| `common.homeText.titleSize` | `string` | `"3.8rem"` | Title font size |
+| `common.homeText.titleSize` | `string` | `"4.5rem"` | Title font size |
 | `common.homeText.subtitle` | `string \| string[]` | - | Subtitle(s) |
 | `common.homeText.subtitleSize` | `string` | `"1.5rem"` | Subtitle font size |
 
@@ -120,7 +120,7 @@ Settings under `common` are shared between banner wallpaper and fullscreen wallp
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `common.homeText.typewriter.enable` | `boolean` | `true` | Enable typewriter effect |
+| `common.homeText.typewriter.enable` | `boolean` | `false` | Enable typewriter effect |
 | `common.homeText.typewriter.speed` | `number` | `100` | Typing speed (ms) |
 | `common.homeText.typewriter.deleteSpeed` | `number` | `50` | Delete speed (ms) |
 | `common.homeText.typewriter.pauseTime` | `number` | `2000` | Pause time after completion (ms) |
@@ -132,12 +132,12 @@ Settings under `common` are shared between banner wallpaper and fullscreen wallp
 
 ### Link Icons Below the Title
 
-Shows a customizable row of link icons (translucent round buttons) below the home banner title.
+Optional, disabled by default: a customizable row of link icons below the home banner title. The following link configuration is an opt-in example, not shipped values.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `common.homeText.linksEnable` | `boolean` | `true` | Show the link icons below the title |
-| `common.homeText.links` | `{ name; url; icon; showName? }[]` | - | List of link icons. Empty to hide |
+| `common.homeText.linksEnable` | `boolean` | `false` | Show the link icons below the title |
+| `common.homeText.links` | `{ name; url; icon; showName? }[]` | `[]` | List of link icons. Empty to hide |
 
 - `name`: link name (used for `aria-label` / `title` / optional `showName` display)
 - `url`: link URL (`http(s)://` external links open in a new tab)
@@ -147,6 +147,7 @@ Shows a customizable row of link icons (translucent round buttons) below the hom
 ```ts
 homeText: {
   // ...
+  linksEnable: true,
   links: [
     { name: "GitHub", icon: "fa7-brands:github", url: "https://github.com/CuteLeaf" },
     { name: "Email", icon: "fa7-solid:envelope", url: "mailto:xiaye@msn.com" },
@@ -165,7 +166,7 @@ Shared carousel configuration for both banner and fullscreen modes. Only works w
 |----------|------|---------|-------------|
 | `common.carousel.enable` | `boolean` | `false` | Enable wallpaper carousel. If disabled, one image is randomly chosen on page refresh |
 | `common.carousel.interval` | `number` | `5000` | Carousel interval in milliseconds |
-| `common.carousel.transitionEffect` | `string` | `"fade"` | Transition effect: `"fade"`, `"zoom"`, `"slide"`, `"kenburns"` |
+| `common.carousel.transitionEffect` | `string` | `"zoom"` | Transition effect: `"fade"`, `"zoom"`, `"slide"`, `"kenburns"` |
 
 ```ts
 common: {
@@ -196,7 +197,7 @@ Shared wave animation config for banner wallpaper and fullscreen wallpaper (clas
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `common.waves.enable` | `boolean \| { desktop, mobile }` | `{ desktop: true, mobile: true }` | Enable wave animation |
+| `common.waves.enable` | `boolean \| { desktop, mobile }` | `{ desktop: false, mobile: false }` | Enable wave animation |
 
 ::: warning
 Wave animation affects page performance. Enable based on your needs.
@@ -208,15 +209,15 @@ The wave animation user toggle has been moved to `displaySettingsConfig.wavesSwi
 
 ### Gradient Transition
 
-Automatically enabled when waves are disabled, providing a smooth gradient fade from the wallpaper bottom to the background color.
+Optional and disabled by default; when configured, provides a smooth gradient fade from the wallpaper bottom to the background color.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `common.gradient.enable` | `boolean \| { desktop, mobile }` | `{ desktop: true, mobile: true }` | Enable gradient transition |
-| `common.gradient.height` | `string` | `"15vh"` | Gradient height |
+| `common.gradient.enable` | `boolean \| { desktop, mobile }` | `{ desktop: false, mobile: false }` | Enable gradient transition |
+| `common.gradient.height` | `string` | `"10%"` | Gradient height |
 
 ::: info
-Gradient and waves are mutually exclusive: when waves are enabled, the gradient is automatically hidden; when waves are disabled, the gradient is automatically shown. Both user toggles have been moved to `displaySettingsConfig`. See [Display Settings Panel](./site.md#display-settings-panel).
+Gradient and waves are mutually exclusive: when waves are enabled, the gradient is automatically hidden; when waves are disabled, the gradient can be shown if enabled. Both user toggles have been moved to `displaySettingsConfig`. See [Display Settings Panel](./site.md#display-settings-panel).
 
 The hero fullscreen layout (`fullscreen.layout: "hero"`) does not show waves or gradient; the classic layout (`"classic"`) shows them just like banner mode.
 :::

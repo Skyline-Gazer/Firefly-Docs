@@ -12,7 +12,7 @@ The friends configuration manages the friend links page display.
 |----------|------|---------|-------------|
 | `title` | `string` | `""` | Page title, uses i18n translation if empty |
 | `description` | `string` | `""` | Page description, uses i18n translation if empty |
-| `showCustomContent` | `boolean` | `true` | Whether to show custom content at the bottom (friends.mdx) |
+| `showCustomContent` | `boolean` | `false` | Whether to show custom content at the bottom (friends.mdx) |
 | `showComment` | `boolean` | `false` | Whether to show the comment section on the friends page (requires comment system enabled) |
 | `randomizeSort` | `boolean` | `false` | Whether to enable random sort. If true, ignores weight and randomizes order once during build |
 
@@ -37,7 +37,7 @@ export const friendsPageConfig: FriendsPageConfig = {
   // Page description, uses i18n translation if empty
   description: "",
   // Whether to show custom content (friends.mdx)
-  showCustomContent: true,
+  showCustomContent: false,
   // Whether to show comment section (requires comment system enabled)
   showComment: true,
   // Whether to enable random sort

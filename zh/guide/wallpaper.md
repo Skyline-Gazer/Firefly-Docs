@@ -114,7 +114,7 @@ export const backgroundWallpaper = {
 |------|------|--------|------|
 | `common.homeText.enable` | `boolean` | `true` | 是否启用横幅文字 |
 | `common.homeText.title` | `string` | `"Lovely firefly!"` | 主标题 |
-| `common.homeText.titleSize` | `string` | `"3.8rem"` | 主标题字体大小 |
+| `common.homeText.titleSize` | `string` | `"4.5rem"` | 主标题字体大小 |
 | `common.homeText.subtitle` | `string \| string[]` | - | 副标题，支持单个或多个 |
 | `common.homeText.subtitleSize` | `string` | `"1.5rem"` | 副标题字体大小 |
 
@@ -122,7 +122,7 @@ export const backgroundWallpaper = {
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `common.homeText.typewriter.enable` | `boolean` | `true` | 是否启用打字机效果 |
+| `common.homeText.typewriter.enable` | `boolean` | `false` | 是否启用打字机效果 |
 | `common.homeText.typewriter.speed` | `number` | `100` | 打字速度（毫秒） |
 | `common.homeText.typewriter.deleteSpeed` | `number` | `50` | 删除速度（毫秒） |
 | `common.homeText.typewriter.pauseTime` | `number` | `2000` | 完全显示后的暂停时间（毫秒） |
@@ -134,12 +134,12 @@ export const backgroundWallpaper = {
 
 ### 标题下方的链接图标
 
-在首页横幅标题下方显示一排可自定义的链接图标（半透明圆按钮）。
+此可选功能默认关闭。下方链接配置为主动启用示例，并非出厂值。
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `common.homeText.linksEnable` | `boolean` | `true` | 是否显示标题下方的链接图标 |
-| `common.homeText.links` | `{ name; url; icon; showName? }[]` | - | 链接图标列表，为空则不显示 |
+| `common.homeText.linksEnable` | `boolean` | `false` | 是否显示标题下方的链接图标 |
+| `common.homeText.links` | `{ name; url; icon; showName? }[]` | `[]` | 链接图标列表，为空则不显示 |
 
 - `name`：链接名称（用于 `aria-label` / `title` / 可选 `showName` 显示）
 - `url`：链接地址（`http(s)://` 外链自动新窗口打开）
@@ -148,7 +148,8 @@ export const backgroundWallpaper = {
 
 ```ts
 homeText: {
-  ...
+  // ...
+  linksEnable: true,
   links: [
     { name: "GitHub", icon: "fa7-brands:github", url: "https://github.com/CuteLeaf" },
     { name: "Email", icon: "fa7-solid:envelope", url: "mailto:xiaye@msn.com" },
@@ -167,7 +168,7 @@ homeText: {
 |------|------|--------|------|
 | `common.carousel.enable` | `boolean` | `false` | 是否启用壁纸轮播；关闭时保持每次刷新随机显示一张 |
 | `common.carousel.interval` | `number` | `5000` | 轮播切换间隔（毫秒） |
-| `common.carousel.transitionEffect` | `string` | `"fade"` | 过渡效果：`"fade"` 渐变、`"zoom"` 缩放、`"slide"` 滑动、`"kenburns"` 旋转木马 |
+| `common.carousel.transitionEffect` | `string` | `"zoom"` | 过渡效果：`"fade"` 渐变、`"zoom"` 缩放、`"slide"` 滑动、`"kenburns"` 旋转木马 |
 
 ```ts
 common: {
@@ -198,7 +199,7 @@ common: {
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `common.waves.enable` | `boolean \| { desktop, mobile }` | `{ desktop: true, mobile: true }` | 是否启用水波纹动画 |
+| `common.waves.enable` | `boolean \| { desktop, mobile }` | `{ desktop: false, mobile: false }` | 是否启用水波纹动画 |
 
 ::: warning
 水波纹动画会影响页面性能，请根据需要开启。
@@ -210,15 +211,15 @@ common: {
 
 ### 渐变过渡
 
-当水波纹关闭时自动启用，在壁纸底部提供到背景色的平滑渐变过渡效果。
+此可选功能默认关闭，配置启用后可在壁纸底部提供到背景色的平滑渐变。
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `common.gradient.enable` | `boolean \| { desktop, mobile }` | `{ desktop: true, mobile: true }` | 是否启用渐变过渡 |
-| `common.gradient.height` | `string` | `"15vh"` | 渐变高度 |
+| `common.gradient.enable` | `boolean \| { desktop, mobile }` | `{ desktop: false, mobile: false }` | 是否启用渐变过渡 |
+| `common.gradient.height` | `string` | `"10%"` | 渐变高度 |
 
 ::: info
-渐变过渡与水波纹互斥：水波纹开启时渐变自动隐藏，水波纹关闭时渐变自动显示。两者的用户切换开关已移至 `displaySettingsConfig`，详见 [显示设置面板](./site.md#显示设置面板)。
+渐变过渡与水波纹互斥：水波纹开启时渐变自动隐藏，水波纹关闭且渐变启用时可显示渐变。两者的用户切换开关已移至 `displaySettingsConfig`，详见 [显示设置面板](./site.md#显示设置面板)。
 
 hero 全屏布局（`fullscreen.layout: "hero"`）不显示水波纹与渐变；classic 布局（`"classic"`）与横幅模式一致显示。
 :::
