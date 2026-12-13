@@ -137,7 +137,7 @@ html[data-layout-init] #wallpaper-wrapper {
 }
 ```
 
-head 脚本设置 `data-layout-init`，`window load` 后移除（用 `window.__fireflyLayoutTransitionGuard` 保证 swup 切页重跑脚本时不重复设置）。
+head 脚本设置 `data-layout-init`，`window load` 后移除（用 `window.__fireflyLayoutTransitionGuard` 保证初始化只设置一次（Pure MPA 下每次导航都是整页加载，脚本按页面重新执行））。
 
 ### 模式 4：组件内首帧修正
 
