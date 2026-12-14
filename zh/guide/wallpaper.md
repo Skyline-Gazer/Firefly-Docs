@@ -317,3 +317,5 @@ fullscreen: {
 ::: tip
 透明模式参数的用户调节开关已移至 `displaySettingsConfig.overlaySwitchable`，支持总开关或分项开关，详见 [显示设置面板](./site.md#显示设置面板)。
 :::
+
+Suntory 在默认路径提供纯色壁纸占位图。自定义站点时，可以使用自己拥有授权的图片替换。

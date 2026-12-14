@@ -71,3 +71,5 @@ Visit [icones.js.org](https://icones.js.org/) for more icon codes. Install addit
 pnpm add @iconify-json/<icon-set-name>
 ```
 :::
+
+The default Suntory avatar is a solid-color placeholder. Set `avatar` to a licensed image to customize your profile.
