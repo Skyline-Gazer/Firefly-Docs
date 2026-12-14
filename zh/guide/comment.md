@@ -22,7 +22,7 @@ Firefly 支持多种评论系统，包括 Twikoo、Waline、Giscus、Disqus 和 
 |------|------|--------|------|
 | `twikoo.envId` | `string` | - | Twikoo 环境 ID 或后端地址 |
 | `twikoo.lang` | `string` | `"zh-CN"` | 语言设置 |
-| `twikoo.visitorCount` | `boolean` | `true` | 是否启用文章访问量统计 |
+| `twikoo.visitorCount` | `boolean` | `false` | 是否启用文章访问量统计 |
 | `twikoo.jsUrl` | `string` | 见下方 | Twikoo JS 文件地址，支持 CDN 链接 |
 | `twikoo.cssUrl` | `string` | `"/assets/css/twikoo-custom.css"` | 自定义 CSS 文件地址，为空则不加载 |
 
@@ -56,7 +56,7 @@ twikoo: {
 | `waline.lang` | `string` | `"zh-CN"` | 语言设置 |
 | `waline.emoji` | `string[]` | - | 自定义表情包地址列表 |
 | `waline.login` | `string` | `"enable"` | 登录模式：`"enable"` 允许匿名和登录、`"force"` 强制登录、`"disable"` 仅匿名 |
-| `waline.visitorCount` | `boolean` | `true` | 是否启用文章访问量统计 |
+| `waline.visitorCount` | `boolean` | `false` | 是否启用文章访问量统计 |
 
 ```ts
 waline: {
@@ -80,7 +80,7 @@ waline: {
 |------|------|--------|------|
 | `artalk.server` | `string` | - | Artalk 后端 API 地址 |
 | `artalk.locale` | `string` | `"zh-CN"` | 语言设置 |
-| `artalk.visitorCount` | `boolean` | `true` | 是否启用文章访问量统计 |
+| `artalk.visitorCount` | `boolean` | `false` | 是否启用文章访问量统计 |
 
 ```ts
 artalk: {

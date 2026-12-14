@@ -12,8 +12,8 @@
 |------|------|--------|------|
 | `title` | `string` | `""` | 页面标题，留空则使用 i18n 中的翻译 |
 | `description` | `string` | `""` | 页面描述，留空则使用 i18n 中的翻译 |
-| `favicon.enabled` | `boolean` | `true` | 书签未填写 `icon` 时，是否自动获取目标站点的 favicon |
-| `favicon.api` | `string` | `"https://a.favicon.im/{domain}"` | favicon 接口地址，`{domain}` 为占位符 |
+| `favicon.enabled` | `boolean` | `false` | 书签未填写 `icon` 时，是否自动获取目标站点的 favicon |
+| `favicon.api` | `string` | `""` | favicon 接口地址，`{domain}` 为占位符 |
 
 ## 分组属性
 

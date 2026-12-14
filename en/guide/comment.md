@@ -22,7 +22,7 @@ Set `type` to the desired comment system name to enable it, or `"none"` to disab
 |----------|------|---------|-------------|
 | `twikoo.envId` | `string` | - | Twikoo environment ID or backend URL |
 | `twikoo.lang` | `string` | `"zh-CN"` | Language |
-| `twikoo.visitorCount` | `boolean` | `true` | Enable visitor count |
+| `twikoo.visitorCount` | `boolean` | `false` | Enable visitor count |
 | `twikoo.jsUrl` | `string` | See below | Twikoo JS file URL, supports CDN links |
 | `twikoo.cssUrl` | `string` | `"/assets/css/twikoo-custom.css"` | Custom CSS file URL, empty to skip loading |
 
@@ -56,7 +56,7 @@ twikoo: {
 | `waline.lang` | `string` | `"zh-CN"` | Language |
 | `waline.emoji` | `string[]` | - | Custom emoji package URLs |
 | `waline.login` | `string` | `"enable"` | Login mode: `"enable"`, `"force"`, `"disable"` |
-| `waline.visitorCount` | `boolean` | `true` | Enable visitor count |
+| `waline.visitorCount` | `boolean` | `false` | Enable visitor count |
 
 ## Artalk
 
@@ -66,7 +66,7 @@ twikoo: {
 |----------|------|---------|-------------|
 | `artalk.server` | `string` | - | Artalk backend API URL |
 | `artalk.locale` | `string` | `"zh-CN"` | Language |
-| `artalk.visitorCount` | `boolean` | `true` | Enable visitor count |
+| `artalk.visitorCount` | `boolean` | `false` | Enable visitor count |
 
 ## Giscus
 

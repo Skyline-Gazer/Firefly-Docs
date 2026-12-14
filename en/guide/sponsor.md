@@ -13,9 +13,9 @@ The sponsor configuration manages the sponsor page content, including donation m
 | `title` | `string` | `""` | Page title (empty uses i18n) |
 | `description` | `string` | `""` | Page description (empty uses i18n) |
 | `usage` | `string` | - | Sponsorship usage description |
-| `showSponsorsList` | `boolean` | `true` | Show sponsors list |
-| `showComment` | `boolean` | `true` | Show comment section on sponsor page (requires comment system enabled) |
-| `showButtonInPost` | `boolean` | `true` | Show sponsor button on post pages |
+| `showSponsorsList` | `boolean` | `false` | Show sponsors list |
+| `showComment` | `boolean` | `false` | Show comment section on sponsor page (requires comment system enabled) |
+| `showButtonInPost` | `boolean` | `false` | Show sponsor button on post pages |
 
 ## Sponsor Methods
 
@@ -52,3 +52,5 @@ Set `pages.sponsor` to `true` in `siteConfig.ts` to enable the sponsor page.
 
 The sponsor page comment section is path-based (`/sponsor/`) and does not require creating a content entry like `src/content/spec/sponsor.md`.
 :::
+
+Payment methods and sponsor lists ship empty or disabled. Donation usage text is blank by default.
