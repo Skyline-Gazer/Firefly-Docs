@@ -256,3 +256,9 @@ Most platforms support custom domain binding. General steps:
 - If deploying to a subpath (e.g., `https://example.com/blog/`), set the `base` field
 - Node.js version must be set to 22 or higher on all platforms
 - After the initial deployment, subsequent code pushes will automatically trigger redeployment
+
+## Suntory subpath deployments
+
+Build with `BASE_URL=/blog/ pnpm build` and mount the output at `/blog/`. Keep the configured site URL at the deployment origin. RSS, Atom and sitemap discovery use the configured prefix.
+
+Serve crawler policy at the origin's `/robots.txt`. A policy generated under `/blog/robots.txt` is only a source for that host policy. If the root belongs to another application, merge the relevant `/blog/` rules and sitemap entry there. Allow crawlers to fetch the built CSS, scripts, and other assets under `/_astro/` or `/blog/_astro/`.

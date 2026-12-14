@@ -211,3 +211,9 @@ EdgeOne Pages 在中国大陆有边缘节点，对国内用户访问速度友好
 - 如果使用子路径部署（如 `https://example.com/blog/`），需要设置 `base` 字段
 - 各平台的 Node.js 版本需要设置为 22 或更高
 - 首次部署后，后续推送代码会自动触发重新部署
+
+## Suntory 子路径部署
+
+执行 `BASE_URL=/blog/ pnpm build`，并将产物挂载到 `/blog/`。站点 URL 配置使用部署域名的根地址。RSS、Atom 与站点地图发现链接使用此路径前缀。
+
+爬虫策略应由域名根目录的 `/robots.txt` 提供。构建生成的 `/blog/robots.txt` 可作为合并规则的来源。如果根目录由另一应用管理，将适用的 `/blog/` 规则和站点地图入口合并到根目录策略，并允许访问 `/_astro/` 或 `/blog/_astro/` 下的构建资源。
